@@ -1,4 +1,4 @@
-### Simplified Explanation of Unreal Engine Spring Bone Physics Parameters
+### Simplified Explanation of Bone Physics Parameters
 
 This constraint simulates soft, springy movement in a character's skeleton, like how a breast might jiggle naturally during motion. It's based on a spring system: the joint can stretch or twist but gets pulled back. I'll use simple terms, explain movement directions (based on typical character axes: X = left/right twist, Y/Z = side/forward swing, Z linear = up/down stretch), and give everyday examples.
 
