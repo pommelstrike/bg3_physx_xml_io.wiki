@@ -1,25 +1,64 @@
-### Simplified Explanation of Bone Physics Parameters
+# 🏠 pommelstrike BG3 Physics — User Guide
 
-This constraint simulates soft, springy movement in a character's skeleton, like how a breast might jiggle naturally during motion. It's based on a spring system: the joint can stretch or twist but gets pulled back. I'll use simple terms, explain movement directions (based on typical character axes: X = left/right twist, Y/Z = side/forward swing, Z linear = up/down stretch), and give everyday examples.
+> A Blender addon for importing, editing, and exporting **Baldur's Gate 3** physics files — collision bodies and spring chains (hair, cloth).
 
-#### Parameter Meanings and Effects
-The table below lists main parameters. For each:
-- **Meaning**: What it does in plain words.
-- **Increase Example**: Higher number (e.g., from 25 to 50) and what happens, with direction if relevant.
-- **Decrease Example**: Lower number (e.g., from 25 to 10) and what happens.
+---
 
-| Parameter | Meaning | Increase Example | Decrease Example |
-|-----------|---------|------------------|------------------|
-| **Stiffness** (Overall, Swing, Twist) | How strongly the spring pulls the bone back to its starting position after moving. Like the tightness of a rubber band. | From 25 to 50: Bone snaps back faster and harder (less wobble in any direction); example: a tight door spring closes quickly without swinging much. | From 25 to 10: Bone moves more freely and wobbles longer; example: a loose rubber band stretches easily and bounces around. |
-| **Linear Z Limit (Lower/Upper)** | Sets how far the bone can stretch up (positive) or down (negative) along the Z-axis (vertical direction, like height). If "Locked," no stretch at all. | Lower from -1 to -2, Upper from 1 to 2: More up/down stretch allowed; example: a yo-yo string extends farther before pulling back. | Lower from -1 to 0, Upper from 1 to 0: Less stretch, bone stays almost fixed vertically; example: a short leash keeps a dog close. |
-| **Motion Limit (Linear/Swing Y/Z/Twist)** | Controls if the bone can move: "Locked" = no move, "Limited" = up to set limits, "Free" = unlimited. Directions: Linear = straight slide, Swing = side/forward arc, Twist = spin. | Change from Locked to Limited: Allows some motion in that direction; example: unlocking a door hinge lets it swing a bit. | Change from Limited to Locked: Stops all motion in that direction; example: bolting a door shut so it can't open. |
-| **Bounce Threshold** | Minimum speed needed for the bone to bounce back when hitting a limit. Prevents tiny jiggles. Applies to any collision direction. | From 0.5 to 1.0: Only fast hits bounce; example: a ball needs to hit hard to rebound off a wall. | From 0.5 to 0.1: Even slow hits bounce; example: a soft ball jiggles on light touches. |
-| **Contact Distance** | How close the bone can get to other objects before the system pushes it away to avoid overlap. Works in all directions. | From 0.01 to 0.1: Pushes away sooner; example: an invisible buffer zone around a bubble to keep it from popping early. | From 0.01 to 0.001: Allows closer approach; example: letting two magnets get nearer before they repel. |
-| **Damping** | Slows down the bone's movement like friction, reducing back-and-forth wobble in any direction. | From 5 to 10: Motion stops quicker; example: thick oil in a shock absorber calms a bumpy car ride fast. | From 5 to 1: More wobbling; example: water in a glass sloshes longer when stirred. |
-| **Restitution** | How much bounce the bone has when it hits a limit (0 = no bounce, like mud; 1 = full bounce, like rubber). In any direction. | From 0 to 0.5: Adds some rebound; example: a tennis ball bounces halfway back up. | From 0 to -0.5 (if possible): More energy loss, less bounce; example: dough sticks and flattens on impact. |
-| **Swing Y/Z Limit (Lower/Upper)** | Sets the angle range for side-to-side (Y) or forward-back (Z) swinging, like a pendulum arc. Negative/positive = left/right or front/back. | Lower from -8 to -15, Upper from 8 to 15: Wider swing side-to-side or front-back; example: a swing set chain lengthens for bigger arcs. | Lower from -8 to -4, Upper from 8 to 4: Narrower swing; example: shortening a necklace so a pendant moves less. |
-| **Twist X Limit (Lower/Upper)** | Sets the spin range around the X-axis (twisting left/right, like wringing a towel). Negative/positive = clockwise/counterclockwise. | Lower from -15 to -30, Upper from 50 to 70: More twist allowed; example: a loose screw turns farther before stopping. | Lower from -15 to -5, Upper from 50 to 30: Less twist; example: a tight bolt barely rotates. |
-| **Physics Type: Spring** | Turns on soft, bouncy behavior instead of hard stops. Affects all directions. | N/A (on/off). Turning on: Makes movements springy; example: a trampoline vs. a hard floor. | Turning off: Hard stops; example: hitting a wall vs. bouncing on a spring. |
+## What This Addon Does
 
-#### How Parameters Work Together
-These create a balanced system like a car's suspension: Stiffness pulls back (strong spring), damping slows wobble (shock absorber), limits set max movement (bump stops). For example, high stiffness (50) with low damping (1) makes endless bouncing; add high damping (10) for quick settle. In a character, this keeps breast movement natural—limits prevent over-stretch, while stiffness/damping make it jiggle realistically without flopping wildly.
+| Feature | File Type | What You Can Do |
+|---------|-----------|-----------------|
+| **Collision Physics** | `BLD_*.xml` / `.bin` | Create and edit collision bodies (boxes, capsules, spheres, convex hulls, triangle meshes) for level geometry and props |
+| **Spring Chain Physics** | `HAIR_*_Spring*.xml` / `.bin` | Create and edit hair/cloth physics chains made of connected segments with spring joints |
+
+---
+
+## Where to Find Everything
+
+| Location in Blender | What's There |
+|---------------------|-------------|
+| **Edit → Preferences → Add-ons → pommelstrike BG3 Physics** | Set `pomphysicstool.exe` path, toggle debug logging |
+| **File → Import** | Import collision XML or spring XML |
+| **File → Export** | Export collision XML or spring XML |
+| **3D Viewport → Sidebar (N key) → POM Collision** | Generate colliders, tweak properties, export |
+| **3D Viewport → Sidebar (N key) → POM Chain** | Build spring chains, edit segments & joints, export |
+
+---
+
+## Quick Start
+
+1. **Install** the addon — see [Installation & Preferences](Installation-and-Preferences)
+2. **Set `pomphysicstool.exe`** in addon preferences (needed for cooking `.bin` files)
+3. Open the **POM Collision** or **POM Chain** sidebar tab (press **N** in the 3D viewport)
+4. Import an existing XML, or create new objects from scratch
+5. Edit properties in the sidebar
+6. Export via the sidebar or **File → Export**
+
+---
+
+## Pages
+
+- **[Installation & Preferences](Installation-and-Preferences)** — How to install and configure the addon
+- **[POM Collision Tab](POM-Collision-Tab)** — Step-by-step guide to the collision sidebar
+- **[POM Chain Tab](POM-Chain-Tab)** — Step-by-step guide to the spring chain sidebar
+- **[Import & Export via File Menu](Import-Export-File-Menu)** — Using File → Import/Export
+
+---
+
+## File Naming Rules
+
+| Type | Must Start With | Example |
+|------|----------------|---------|
+| Collision | `BLD_` | `BLD_Gondian_Pump_A.xml` |
+| Spring | `HAIR_` | `HAIR_HUM_M_Wavy_Short_E_Spring.xml` |
+| Spring Base | `HAIR_` | `HAIR_HUM_M_Wavy_Short_E_Spring_Base.xml` |
+
+The addon will warn you if your filename doesn't match the expected pattern.
+
+---
+
+## Requirements
+
+- **Blender 4.1 or newer**
+- **Windows** (BG3 modding tools are Windows-only)
+- **pomphysicstool.exe** — optional, needed only for cooking `.bin` output files
