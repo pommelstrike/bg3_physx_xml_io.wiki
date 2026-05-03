@@ -26,7 +26,7 @@ The collider is created in a dedicated **"POM Collision"** collection and displa
 | **Shape** | Convex / Box / Capsule / Sphere | The type of collision shape to create |
 | **Actor Type** | RigidStatic / RigidDynamic | Static = immovable, Dynamic = simulated physics |
 | **Match Mesh Size** | Checkbox | Automatically fit the collider dimensions to your selection's bounding box |
-| **Vertices to Sample** | 4–400 (Convex only) | How many vertices to use when building a convex hull |
+| **Vertices to Sample** | 4–4000 (Convex only) | How many vertices to use when building a convex hull |
 
 ### Shape Types Explained
 
