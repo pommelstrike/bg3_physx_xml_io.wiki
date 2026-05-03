@@ -3,7 +3,7 @@
 - **[Home](Home)**
 - **[Installation & Preferences](Installation-and-Preferences)**
 
-## Sidebar Tabs
+## N-Panel Tabs
 
 - **[POM Collision Tab](POM-Collision-Tab)**
 - **[POM Chain Tab](POM-Chain-Tab)**
