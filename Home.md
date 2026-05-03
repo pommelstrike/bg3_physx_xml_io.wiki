@@ -8,8 +8,8 @@
 
 | Feature | File Type | What You Can Do |
 |---------|-----------|-----------------|
-| **Collision Physics** | `BLD_*.xml` / `.bin` | Create and edit collision bodies (boxes, capsules, spheres, convex hulls, triangle meshes) for level geometry and props |
-| **Spring Chain Physics** | `HAIR_*_Spring*.xml` / `.bin` | Create and edit hair/cloth physics chains made of connected segments with spring joints |
+| **Collision Physics** | `BLD_*.xml` / `.bin` | (BEST USED WHEN YOU HAVE PROPERTY CLEAN TOPOLOGY! DOODOO MESH = DOODOO Collision!)Create and edit collision bodies (boxes, capsules, spheres, convex hulls, triangle meshes) for level geometry and props |
+| **Spring Chain Physics** (NOT FULLY TESTED) DO NOT RECOMMEND TO USE!| `HAIR_*_Spring*.xml` / `.bin` | Create and edit hair/cloth physics chains made of connected segments with spring joints |
 
 ---
 
